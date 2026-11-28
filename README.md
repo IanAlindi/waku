@@ -47,11 +47,11 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-The repository is connected to Vercel. Every push to `main` deploys to production.
+The repository is connected to Vercel (project `waku`). Every push to `main` deploys to production at https://waku-ten.vercel.app.
 Set `SITE_URL` when building so the social preview image gets an absolute URL:
 
 ```sh
-SITE_URL=https://your-domain.example python build.py
+SITE_URL=https://waku-ten.vercel.app python build.py
 ```
 
 ## Image credits
