@@ -8,14 +8,14 @@ its own color of light and one thing to play with, followed by a 25-product shop
 
 ## What's in it
 
-- **Arrival** – a WebGL light field that follows the visitor's time of day, and a headline whose letters swell toward the cursor.
+- **Arrival** – a quiet gallery: neutral walls, one solid circle of color behind each product, and a headline whose letters gain weight toward the cursor.
 - **Sora (headphones)** – drag a light around a head; the sound follows it in 3D (Web Audio, HRTF panning).
 - **Akane (keyboard)** – type on a real or on-screen keyboard with three synthesized switch sounds.
 - **Umi (mouse)** – the mouse glides after the cursor and leaves ripples; a meter shows the distance.
 - **Momo (controller)** – buttons play notes; a connected gamepad is detected.
 - **Yuzu (earbuds)** – the case opens as you scroll.
 - **Shop** – search, category filters, sorting, quick view and a bag saved in the browser.
-- **Stay a while** – an ambient mode with a clock, a breathing cue and generated music.
+- **Stay a while** – a dark room with a clock, one solid circle that slowly breathes and changes color, and generated music.
 
 All sound is generated in the browser. Nothing plays until the visitor turns sound on.
 

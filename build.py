@@ -12,8 +12,8 @@ import os
 here = Path(__file__).parent
 page = (here / "page.html").read_text(encoding="utf-8")
 
-# Everything before the light canvas (title, meta, font links, <style>) belongs in <head>.
-split_at = page.index('<canvas id="light"')
+# Everything before the skip link (title, meta, font links, <style>) belongs in <head>.
+split_at = page.index('<a class="skip"')
 head_part, body_part = page[:split_at], page[split_at:]
 head_part = "\n".join(
     line for line in head_part.splitlines() if 'name="claude:' not in line
@@ -28,8 +28,7 @@ shell = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#EEF0F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090B1A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F3F1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WAKU · Gear that makes you grin">
 <meta property="og:description" content="Headphones, keyboards, mice and controllers. Walk through five rooms of light and play with them.">
