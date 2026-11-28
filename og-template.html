@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WAKU social card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* Social preview card, 1200 x 630. Rendered to assets/og.jpg by og.mjs. Solid colors only. */
+:root{--bg:#F3F3F1;--ink:#0E0F11;--ink-2:#5C5F66;--line:rgb(14 15 17 / .12);
+  --sky:oklch(.72 .13 250);--coral:oklch(.71 .15 38);--lagoon:oklch(.80 .10 182);--bloom:oklch(.77 .12 355);--butter:oklch(.84 .14 88)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;background:var(--bg);overflow:hidden}
+body{font-family:"Geist",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.card{position:relative;width:1200px;height:630px;padding:64px 72px;display:grid;grid-template-columns:600px 1fr}
+.copy{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.mark{font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase}
+h1{font-weight:500;font-size:104px;line-height:.92;letter-spacing:-.055em;margin-top:-8px}
+.label{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.rooms{display:flex;align-items:center;gap:22px;padding-top:22px;border-top:1px solid var(--line);width:520px}
+.rooms span{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:500}
+.rooms i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.art{position:relative}
+.circle{position:absolute;left:50%;top:50%;width:470px;height:470px;border-radius:50%;background:var(--sky);transform:translate(-50%,-50%)}
+.art img{position:absolute;left:50%;top:50%;width:400px;transform:translate(-48%,-50%);filter:drop-shadow(0 26px 22px rgb(14 15 17 / .2)) drop-shadow(0 5px 8px rgb(14 15 17 / .12))}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="copy">
+    <p class="mark">Waku</p>
+    <div>
+      <h1>Instruments<br>for play.</h1>
+      <p class="label" style="margin-top:26px">Headphones · Keyboards · Mice · Controllers</p>
+    </div>
+    <div class="rooms">
+      <span><i style="background:var(--sky)"></i>Sora</span>
+      <span><i style="background:var(--coral)"></i>Akane</span>
+      <span><i style="background:var(--lagoon)"></i>Umi</span>
+      <span><i style="background:var(--bloom)"></i>Momo</span>
+      <span><i style="background:var(--butter)"></i>Yuzu</span>
+    </div>
+  </div>
+  <div class="art">
+    <div class="circle"></div>
+    <img src="assets/sora.webp" alt="">
+  </div>
+</div>
+</body>
+</html>

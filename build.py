@@ -20,7 +20,11 @@ head_part = "\n".join(
 )
 
 site_url = os.environ.get("SITE_URL", "").rstrip("/")
-og_image = f"{site_url}/assets/og.jpg" if site_url else "assets/og.jpg"
+og_image = f"{site_url}/assets/og-card.jpg" if site_url else "assets/og-card.jpg"
+page_url = f"{site_url}/" if site_url else "/"
+title = "WAKU · Instruments for play"
+desc = "Headphones, keyboards, mice and controllers in aluminum, knit and glass. Step into five rooms and try them."
+og_alt = "WAKU: Instruments for play. Sora headphones in front of a solid sky-blue circle."
 
 shell = f"""<!doctype html>
 <html lang="en">
@@ -30,10 +34,21 @@ shell = f"""<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F3F3F1">
 <meta property="og:type" content="website">
-<meta property="og:title" content="WAKU · Gear that makes you grin">
-<meta property="og:description" content="Headphones, keyboards, mice and controllers. Walk through five rooms of light and play with them.">
+<meta property="og:site_name" content="WAKU">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{page_url}">
 <meta property="og:image" content="{og_image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{og_image}">
+<meta name="twitter:image:alt" content="{og_alt}">
+<link rel="canonical" href="{page_url}">
 <style>
 :root{{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}
 body{{margin:0;font:14px system-ui,sans-serif}}

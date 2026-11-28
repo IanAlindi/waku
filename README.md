@@ -34,7 +34,8 @@ All sound is generated in the browser. Nothing plays until the visitor turns sou
 | `build.py` | Wraps `page.html` into a full page with head tags. |
 | `assets/` | Product photos (transparent WebP), the desk photo and the social preview image. |
 | `DESIGN.md` | Design system: colors, type, spacing, motion, components and the research behind them. |
-| `vercel.json` | Caching and security headers for Vercel. |
+| `vercel.json` | Caching, redirects and security headers for Vercel. |
+| `og-template.html`, `og.mjs` | Source and renderer for the social card. Not deployed. |
 
 ## Run locally
 
@@ -52,6 +53,17 @@ Set `SITE_URL` when building so the social preview image gets an absolute URL:
 
 ```sh
 SITE_URL=https://waku-ten.vercel.app python build.py
+```
+
+## Social card
+
+`assets/og-card.jpg` is the 1200 x 630 preview shown when the link is shared. It is rendered from
+`og-template.html` so it always matches the site:
+
+```sh
+python -m http.server 8766
+node og.mjs
+python -c "from PIL import Image; Image.open('assets/og.png').convert('RGB').resize((1200,630), Image.LANCZOS).save('assets/og-card.jpg', quality=90)"
 ```
 
 ## Image credits
