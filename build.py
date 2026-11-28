@@ -33,6 +33,7 @@ shell = f"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F3F3F1">
+<meta name="author" content="Ian Fedrick Alindi">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WAKU">
 <meta property="og:title" content="{title}">
