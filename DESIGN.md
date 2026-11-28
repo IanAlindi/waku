@@ -1,107 +1,90 @@
-# WAKU — Design System
+# WAKU — Design System (v2, "Quiet gallery")
 
-> **わくわく (waku-waku)**: the fizzy feeling right before something good happens.
-> The site is a **gallery of light rooms**. Each product lives in its own room of colored light, like a light installation. Scrolling is walking from one room to the next.
+> **わくわく (waku-waku)**: the feeling right before something good happens.
+> The site is a **quiet gallery**. The walls are neutral. Each product stands in front of **one bright aperture of colored light**, like a single lit work in a gallery. Color is rare, so it means something.
 
-Direction is based on looking at Teenage Engineering (product as a lit sculpture, tiny technical labels), Nothing (warm off-white, serif + mono pairing) and Playdate (one bold color per idea, humor). It was **not** taken from the UXKIN library (not connected). Nothing is copied from those sites.
+v1 was colorful everywhere (a full-page color nebula, glass panels, confetti). v2 keeps every interaction but moves to a luxury-tech language: neutral surfaces, one accent per room, a strict grid, hairline dividers and much more negative space.
 
-## Principles (each one comes from research)
+Direction draws on looking at Teenage Engineering, Nothing and Playdate, and on general premium-tech conventions (neutral fields, product-first photography, restrained type). Nothing is copied.
+
+## Principles
 
 | Principle | Why | How it shows up |
 |---|---|---|
-| **Small surprises** | Dopamine neurons fire on *better-than-expected* events, not on rewards you can predict (Schultz). | Every room hides one interaction you don't expect. Rewards (add to bag, key presses) vary a little each time. |
-| **Curves, not corners** | People prefer curved contours; sharp angles trigger more amygdala (threat) activity (Bar & Neta 2006/2007). | Squircle corners, pill buttons, round product shapes, soft blobs. No sharp-angled decoration. |
-| **Calm complexity** | Natural fractal patterns of mid complexity (D ≈ 1.3–1.5) are preferred and reduce stress (Taylor). | The background light is slow fractal noise (like clouds or water), never busy patterns. |
-| **Liked colors** | Color preference follows what we associate with the color: clear skies and water are loved, browns and olives disliked (Palmer & Schloss). | Saturated sky blue, lagoon cyan, coral, peach-pink, light lemon. No brown, olive, or dark mustard. |
-| **One idea per screen** | Too much at once is overwhelming. | Each room has one product, one sentence, one interaction. |
-| **End on a high** | People remember the peak and the end of an experience. | The peak is the spatial-audio room; the ending is a calm night room with "Stay a while". |
+| **Neutral first, color as a signal** | Bright color reads as precious when it is rare. | Porcelain or graphite surfaces everywhere. Each room shows its color once: the aperture behind the product, plus a small dot in the nav. |
+| **Harmonious accents** | Colors with matched lightness and chroma feel like one family. | Five accents defined in OKLCH with similar chroma: sky, coral, lagoon, bloom, butter. |
+| **Organized** | A visible system feels expensive. | 12-column grid, numbered section heads ("01 — Sky room"), hairline rules, spec tables, the same layout in every room. |
+| **Negative space** | Luxury is room to breathe. | Sections are 96–168px tall in padding; one idea per screen. |
+| **Small surprises** | Dopamine responds to better-than-expected moments (Schultz). | Hidden: type "waku", 5 taps on the logo, keycap rain. Visible: products fly into the bag. |
+| **Curves** | Curved shapes are preferred over sharp ones (Bar & Neta). | Circular apertures, pill buttons, rounded panels. |
+| **Liked colors** | Clear blues and clean cyans are widely liked; browns and olives are not (Palmer & Schloss). | Accents avoid brown and olive. Dark mode keeps accents bright so warm rooms glow instead of turning brown. |
 
 ## Color
 
-Built so the page tints itself. `--field` changes as you scroll between rooms.
+### Neutrals
 
-> Final build note: the first draft used a warm cream base with a serif display. That combination is one of the most common AI-generated looks, so the build moved to a cool gallery light, a navy ink and a rounded geometric display face. The tables below are the final values used in `site/page.html`.
-
-### Neutrals (text, surfaces, borders)
-
-| Token | Light | Dark (after hours) | Role |
+| Token | Light | Dark | Role |
 |---|---|---|---|
-| `--air` | `#EEF0F7` | `#090B1A` | Page background under the light field |
-| `--paper` / `--paper-2` | `#FFFFFF` / `#F5F6FB` | `#12152B` / `#171B34` | Cards, drawers, product panels |
-| `--ink` | `#101330` | `#EEF0FF` | Main text, primary buttons |
-| `--ink-2` | `#4A4F72` | `#A3A8CC` | Secondary text |
-| `--line` | `rgb(16 19 48 / .12)` | `rgb(238 240 255 / .13)` | Borders, dividers |
+| `--bg` | `#F3F3F1` | `#0B0B0C` | Page |
+| `--surface` | `#FFFFFF` | `#141416` | Dialogs, the keyboard "Try it" panel |
+| `--panel` / `--panel-2` | `#EAEAE7` / `#E2E2DF` | `#18181B` / `#202024` | Product panels, cards (hover) |
+| `--ink` | `#0E0F11` | `#F2F2F0` | Text, primary buttons |
+| `--ink-2` | `#5C5F66` | `#A0A2A8` | Secondary text, labels |
+| `--line` / `--line-2` | `rgb(14 15 17 / .1)` / `.2` | `rgb(255 255 255 / .09)` / `.18` | Hairlines, outlines |
 
-### Actions
+### Accents (one per room, never for text)
 
-| Token | Value | Role |
+| Token | Value | Room |
 |---|---|---|
-| `--primary` | `--ink` | Buttons and links. Text on it is `--air`. |
-| `--spark` | `#2F5BFF` (dark `#7C9BFF`) | The one accent: bag count. Never body text. |
-| Focus | 2px `--ink` outline, 3px offset | Keyboard focus on every control. |
-| `--ok` | `#0F7A55` (dark `#4ADE9B`) | Added / sent |
-| `--err` | `#C8213A` (dark `#FF7A8E`) | Form errors |
+| `--sky` | `oklch(.70 .15 255)` | 01 Sora, headphones |
+| `--coral` | `oklch(.71 .16 38)` | 02 Akane, keyboard |
+| `--lagoon` | `oklch(.77 .12 185)` | 03 Umi, mouse |
+| `--bloom` | `oklch(.73 .15 355)` | 04 Momo, controller |
+| `--butter` | `oklch(.88 .14 95)` | 05 Yuzu, earbuds |
 
-The light field palettes (`--l-sky`, `--l-coral` …) live in the CSS. Dark-mode palettes are saturated on purpose, so warm rooms glow instead of turning brown.
-
-### Room fields (decorative only — never for text or actions)
-
-| Room | Product | Soft | Deep | Feeling |
-|---|---|---|---|---|
-| Arrival | — | follows the visitor's time of day | | Welcome |
-| Sky | Sora headphones | `#BFE0FF` | `#3D7BFF` | Calm, space, awe |
-| Coral | Akane keyboard | `#FFC2A6` | `#FF5A36` | Energy, play |
-| Lagoon | Umi mouse | `#B4F5EA` | `#12C9B5` | Clean, glide |
-| Bloom | Momo controller | `#FFC9E6` | `#FF4FA3` | Sweet, fun |
-| Butter | Yuzu earbuds | `#FFF3B0` | `#FFD84D` | Sunny, light |
-| Night | Ending | `#2A1F5C` | `#0F0D17` + peach horizon `#FFB38A` | Calm, rest |
-
-Text on fields is always `--ink` (or `--milk` in the Night room).
+The background light field (WebGL) is tinted only faintly toward the current room. The night section is always dark.
 
 ## Typography
 
-| Role | Family | Size (fluid) | Line height | Weight / axes |
-|---|---|---|---|---|
-| Hero | Unbounded | `clamp(46px, 8.4vw, 132px)` | 0.95 | 300, swells to ~860 near the cursor |
-| Room name | Unbounded | `clamp(56px, 10vw, 148px)` | 0.9 | 300, -0.05em |
-| H2 | Unbounded | `clamp(26px, 3vw, 40px)` to `clamp(40px, 6.6vw, 104px)` | 0.95–1 | 300–400 |
-| Product name | Unbounded | 17–22px | 1.2 | 500 |
-| Body L | Geist | 17–20px | 1.5 | 400 |
-| Body | Geist | 17px | 1.55 | 400 |
-| Small | Geist | 14px | 1.45 | 400 |
-| Label | Geist Mono | 12px | 1.3 | 500, uppercase, +0.08em |
+One family: **Geist**, with **Geist Mono** for labels and data.
 
-Unbounded is round and wide, which matches the curves principle, and its variable weight lets the hero headline "breathe" toward the cursor. Lines stay 60–70 characters.
+| Role | Size | Line height | Weight / tracking |
+|---|---|---|---|
+| Hero | `clamp(48px, 7vw, 112px)` | 0.94 | 500, -0.055em (letters near the cursor rise to 700) |
+| Room name | `clamp(64px, 9vw, 136px)` | 0.86 | 500, -0.06em |
+| Section title | `clamp(32px, 4vw, 56px)` | 1.0 | 500, -0.045em |
+| Lede | 17–19px | 1.55 | 400, `--ink-2` |
+| Body / specs | 14.5–16px | 1.45–1.6 | 400 |
+| Label | Geist Mono 11.5px | 1.4 | 500, uppercase, +0.12em |
 
-## Spacing
+## Layout and spacing
 
-4px base: `4 8 12 16 24 32 48 64 96 128 192`. Content width 1240px max, side padding `clamp(20px, 5vw, 64px)`. Each product room is at least `100svh`.
+- Content width 1320px. Side gutter `clamp(20px, 4vw, 56px)` (never below 20px, and it clears phone safe areas).
+- 12-column grid. Rooms: copy spans 5 columns, the stage spans 6, one empty column between. Alternate rooms flip sides.
+- Section padding `clamp(96px, 14vh, 168px)`.
+- Every section opens with a head row: label left, label or title right, a hairline underneath.
 
 ## Shape and depth
 
-- Radius: `12px` (inputs, chips), `24px` (cards), `40px` (panels), `999px` (pills). Uses `corner-shape: squircle` where the browser supports it.
-- Shadow 1 (rest): `0 1px 2px rgb(23 21 31 / .06), 0 8px 24px -8px rgb(23 21 31 / .12)`.
-- Shadow 2 (lifted): a soft glow tinted with the room's deep color, never gray.
+- Radii: 10px small, 18px cards, 28px panels, 999px pills and apertures.
+- No card shadows. Depth comes from the products' own drop shadow and the light behind them.
 
 ## Motion
 
-- Easing: one spring `--spring` made with `linear()`, plus `--ease-out: cubic-bezier(.2,.8,.2,1)`.
-- Durations: 160ms (press), 320ms (UI), 700ms (reveal), 1200ms (room light change).
-- Scroll animations use native CSS scroll-driven animations, with a small script fallback.
-- `prefers-reduced-motion`: no parallax, no shader drift, fades only.
+- One easing: `cubic-bezier(.2,.8,.2,1)`. Apertures breathe very slowly (12s). Products float gently (9s).
+- Feedback is quiet: a white ring on controller presses, a single floating letter on key presses, a product image that flies to the bag.
+- `prefers-reduced-motion`: no breathing, floating or flying; the earbuds room shows its final state.
 
 ## Components
 
-- **Buttons**: primary (ink pill, milk text), secondary (ink outline pill), quiet (text with underline on hover). States: hover lifts 1px, press scales to .97, focus ring, disabled at 40% opacity.
-- **Links**: ink, underline offset 4px, underline thickens on hover.
-- **Inputs**: 52px tall pill, paper fill, 1px line border, ink focus ring.
-- **Product card**: paper, 24px radius, image on its room color, name, short line, price chip, color swatches.
-- **Navigation**: a floating pill at the top on desktop, at the bottom (thumb reach) on phones. Hides while scrolling down, comes back on scroll up. Holds logo, rooms, sound toggle, bag.
-- **Bag**: side drawer (`<dialog>`), closes on Esc or outside click.
-- **Footer**: in the Night room. Newsletter, links, "Stay a while".
+- **Buttons**: primary (ink pill), line (hairline pill), link (text with a hairline underline and an arrow).
+- **Spec table**: label and value rows separated by hairlines. Price shows "To be announced" until real prices exist.
+- **Product card**: neutral 4:5 panel, product centered, name and type below, a round "+" add button. Room products carry a small "Room 0X" tag with their accent dot.
+- **Shop tools**: text tabs with an underline, a hairline search field and a quiet sort menu. Sticky on desktop only.
+- **Bar**: transparent at the top, becomes frosted with a hairline after scrolling, hides while scrolling down.
+- **Bag**: a side sheet. **Quick view**: a two-column dialog; room products show their aperture.
 
-## Imagery and icons
+## Imagery
 
-- **Product photos**: generated. One consistent style: each product as a sculpture on a simple plinth inside a room of its own colored light, soft studio light, real materials (matte soft-touch polymer, anodized aluminum, frosted translucent parts). The image background matches the room color so the photo melts into the page.
-- **Icons**: one hand-drawn inline SVG set, 1.5px stroke, round caps and joins. No emoji.
-- **Sound**: all sounds are made in the browser (Web Audio). Off until the visitor turns it on.
+- Product photos: realistic, transparent cutouts, original WAKU designs. Generated with ElevenLabs (Seedream 5.5, Nano Banana Pro) and Magnific (Nano Banana 2.1).
+- All product imagery sits on neutral panels; the only color behind a product is its room's aperture.
