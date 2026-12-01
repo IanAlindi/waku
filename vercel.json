@@ -1,11 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "redirects": [
-    { "source": "/page", "destination": "/", "permanent": false },
-    { "source": "/build", "destination": "/", "permanent": false },
-    { "source": "/build.py", "destination": "/", "permanent": false }
-  ],
+  "framework": "nextjs",
   "headers": [
     {
       "source": "/assets/(.*)",

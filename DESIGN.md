@@ -89,3 +89,9 @@ One family: **Geist**, with **Geist Mono** for labels and data.
 
 - Product photos: realistic, transparent cutouts, original WAKU designs. Generated with ElevenLabs (Seedream 5.5, Nano Banana Pro) and Magnific (Nano Banana 2.1).
 - Products always sit on solid neutral panels; the only color behind a product is its room's circle.
+
+## Implementation (Next.js + Tailwind CSS)
+
+- **Tokens** live in `src/app/globals.css` under Tailwind's `@theme`: colors (`bg-bg`, `bg-panel`, `text-ink`, `text-ink-2`, `bg-sky` …), breakpoints (`sm` 640px, `md` 900px, `lg` 1200px), radii (`rounded-card`, `rounded-panel`), the easing (`ease-gallery`) and animations (`animate-breathe`, `animate-float` …).
+- **Custom utilities** (`@utility`): `shell` (page width and gutters), `eyebrow` (mono label), `lede`, `tba`, `py-sec` (section padding), `product-shadow`, `no-scrollbar`, `bleed-r`.
+- **Components**: `Aperture` (the solid circle), `SectionHead`, `Specs`, `TextLink` and `btnClass()` in `src/components/ui.tsx`; `RoomShell` lays out every product room the same way.
